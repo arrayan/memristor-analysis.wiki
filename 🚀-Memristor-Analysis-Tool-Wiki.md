@@ -92,19 +92,30 @@ You can trigger an import via the **File Menu** or using Keyboard Shortcuts:
 
 ## 4. Navigating Analysis Results
 
-The tool uses a **Nested Tab System** to keep the UI clean.
+The tool uses a **Nested Tab System** that automatically switches between **Device** and **Stack** views depending on the data imported.
 
-### Main Tabs
-*   **Endurance Performance:** Shows how parameters (Vset, Rhrs, etc.) evolve over cycle numbers.
-*   **Endurance Boxplots:** Statistical distribution of parameters per device.
-*   **Endurance CDF:** Cumulative Distribution Function to analyze switching variability.
-*   **Characteristic Plots:** The raw I-V (Current-Voltage) or G-V (Conductance-Voltage) curves.
-*   **Correlation Scatter:** Relationships between parameters (e.g., $V_{set}$ vs $R_{hrs}$).
+#### **Device Level**
+*   **Endurance Performance:** Parameter trends over cycle numbers.
+*   **Boxplots & CDF:** Statistical distribution and variability per file.
+*   **Characteristic Plots:** Individual I-V and G-V sweeps.
+*   **Device Correlation:** Relationships between parameters (e.g., $V_{set}$ vs $I_{reset}$).
 
-### Interaction Tips
-*   **Legend Toggling:** Click a file name in the legend to hide/show that specific device.
-*   **Responsive Scaling:** Maximize the window to make the plots larger; they will automatically adjust to fill your screen.
-*   **Log/Linear Switching:** Parameters like Resistance ($R$) and Current ($I$) are automatically locked to **Log Scale**, while Voltages ($V$) are **Linear**.
+#### **Stack Level**
+*   **Stack Boxplots & CDF:** Aggregated device-to-device comparisons across the wafer.
+*   **Stack Correlation:** Fleet-wide scatter and heatmap matrix analysis.
+*   **Aggregated Char. Plots:** Overlayed I-V curves for the entire stack.
+
+---
+
+### 💡 Tips for Interaction
+
+*   **Sub-Tabs:** Click the inner tab bar to switch parameters (e.g., move from $V_{set}$ to $R_{LRS}$) within the same analysis view.
+*   **Legend Toggling:** Click a filename in the legend to hide/show **all** of its cycles at once.
+*   **Auto-Scaling:** maximize the window to resize plots; they stretch to fill 100% of the screen.
+*   **Scaling Logic:** 
+    *   **Log:** Current ($I$) and Resistance ($R$) use clean, major-magnitude grids.
+    *   **Linear:** Voltages ($V$) and Conductance use standard linear axes.
+*   **Data Safety:** Each new import wipes the specific mode's temporary folder to ensure you only see the most recent data.
 
 ---
 
