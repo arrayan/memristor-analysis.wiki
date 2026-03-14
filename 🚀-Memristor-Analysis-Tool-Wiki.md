@@ -34,15 +34,20 @@ The tool uses an underscore (`_`) splitting logic to identify the device ID.
 
 ## 3. How to Use the App
 
+### Reusing old analysis
+When starting the app checks its temp folder for existing (old) analysis.
+If data for device or stack analysis (or both) is found, you are given the option to continue with the existing data.
+If you choose to import new data instead, the existing data will be overwritten.
+
 ### Importing Data
 You can trigger an import via the **File Menu** or using Keyboard Shortcuts:
-*   **Device Level (`Ctrl + O`):** Used for analyzing single devices with detailed endurance metrics.
-*   **Stack Level (`Ctrl + Shift + O`):** Used for comparing multiple devices across a wafer or stack.
+*   **Device Level (`Ctrl + O`):** Used for analyzing single devices with in depth metrics.
+*   **Stack Level (`Ctrl + Shift + O`):** Used for comparing multiple devices across a stack.
 
 ### The Import Process
 1. Select the **Folder** containing your Excel files.
-2. **Phase 1:** The tool converts raw Excel data into a high-performance **DuckDB** database.
-3. **Phase 2:** The tool generates interactive **Plotly HTML** files.
+2. **Phase 1:** The tool converts raw Excel data into the database.
+3. **Phase 2:** The tool generates the plots.
 4. Once finished, the UI will automatically switch from the "Start" screen to the analysis results.
 
 ---
