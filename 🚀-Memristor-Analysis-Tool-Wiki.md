@@ -17,57 +17,61 @@ The tool is distributed as a **Portable Folder**.
 
 ## 2. Data Preparation (Crucial)
 
- To ensure the tool correctly processes your data, your Excel files must follow a specific structure depending on
-  the analysis mode.
+Here is the complete, ready-to-copy Markdown file without any extra formatting or conversational text getting in the way.
 
-  ### Directory Structure
+Markdown
+## 2. Data Preparation (Crucial)
 
-  **Device Level** — Place all `.xlsx` files in a single flat folder:
+To ensure the tool correctly processes your data, your Excel files must follow a specific structure depending on the analysis mode.
 
-  MyData/
-  ├── 01 electroforming.xlsx
-  ├── 02 endurance set.xlsx
-  └── 03 endurance reset.xlsx
+### Directory Structure
 
-  **Stack Level** — Organize files in a nested `Stack / Device / File` hierarchy:
+**Device Level** — Place all `.xlsx` files in a single flat folder:
 
-  MyData/
-  ├── SC20251208#4a/              ← Stack ID (folder name used as-is)
-  │   ├── F11/                    ← Device (row=F, col=11)
-  │   │   ├── 01 electroforming.xlsx
-  │   │   ├── 02 endurance set.xlsx
-  │   │   └── 03 endurance reset.xlsx
-  │   └── G05/
-  │       └── ...
-  └── h25096_b1/
-      └── ...
+```text
+MyData/
+├── 01 electroforming.xlsx
+├── 02 endurance set.xlsx
+└── 03 endurance reset.xlsx
+Stack Level — Organize files in a nested Stack / Device / File hierarchy:
 
-  - **Device folder names** must be letters followed by digits (e.g. `F11`, `G05`).
-  - The tool derives the **Device ID** as `StackID_DeviceFolder` (e.g. `SC20251208#4a_F11`).
+Plaintext
+MyData/
+├── SC20251208#4a/              ← Stack ID (folder name used as-is)
+│   ├── F11/                    ← Device (row=F, col=11)
+│   │   ├── 01 electroforming.xlsx
+│   │   ├── 02 endurance set.xlsx
+│   │   └── 03 endurance reset.xlsx
+│   └── G05/
+│       └── ...
+└── h25096_b1/
+    └── ...
+Device folder names must be letters followed by digits (e.g. F11, G05).
 
-  ### Filename Convention
+The tool derives the Device ID as StackID_DeviceFolder (e.g. SC20251208#4a_F11).
 
-  Files must follow the pattern: `<2-digit number> <measurement type>.xlsx`
+Filename Convention
+Files must follow the pattern: <2-digit number> <measurement type>.xlsx
 
-  Examples: `01 electroforming.xlsx`, `02 endurance set.xlsx`, `03 reset.xlsx`
+Examples: 01 electroforming.xlsx, 02 endurance set.xlsx, 03 reset.xlsx
 
-  Recognized measurement types: `leakage`, `electroforming`, `reset`, `set`, `endurance reset`, `endurance set`,
-  `endurance ratio`.
+Recognized measurement types: leakage, electroforming, reset, set, endurance reset, endurance set, endurance ratio.
 
-  ### Internal Excel Structure
+Internal Excel Structure
+Each cycle must be on its own sheet named Run1, Run2, Run3, etc. The cycle number is derived from the sheet name.
 
-  - Each cycle must be on its own sheet named **Run1**, **Run2**, **Run3**, etc. The cycle number is derived from
-  the sheet name.
-  - Any sheet that does **not** start with `Run` is imported as a metadata table.
-  - Required columns for full analysis: **AV** (Voltage), **AI** (Current), **NORM_COND** (Conductance).
-  - Column names are automatically cleaned: `#` characters are removed and spaces are replaced with underscores.
-  - `NORM_COND` values containing `#REF` errors or comma decimals are automatically corrected.
+Any sheet that does not start with Run is imported as a metadata table.
 
-  ### Good to Know
+Required columns for full analysis: AV (Voltage), AI (Current), NORM_COND (Conductance).
 
-  - Temporary Excel lock files (`~$*.xlsx`) are automatically ignored.
-  - Files are processed in parallel using all available CPU cores.
+Column names are automatically cleaned: # characters are removed and spaces are replaced with underscores.
 
+NORM_COND values containing #REF errors or comma decimals are automatically corrected.
+
+Good to Know
+Temporary Excel lock files (~$*.xlsx) are automatically ignored.
+
+Files are processed in parallel using all available CPU cores.
 ---
 
 ## 3. How to Use the App
