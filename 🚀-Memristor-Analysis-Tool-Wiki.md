@@ -14,11 +14,6 @@ The tool is distributed as a **Portable Folder**.
 > `C:\Users\<Name>\AppData\Local\MemristorAnalysisTool`
 
 ---
-
-## 2. Data Preparation (Crucial)
-
-Here is the complete, ready-to-copy Markdown file without any extra formatting or conversational text getting in the way.
-
 Markdown
 ## 2. Data Preparation (Crucial)
 
