@@ -72,7 +72,7 @@ Good to Know
 Temporary Excel lock files (~$*.xlsx) are automatically ignored.
 
 Files are processed in parallel using all available CPU cores.
----
+---'''
 
 ## 3. How to Use the App
 
