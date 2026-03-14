@@ -32,8 +32,8 @@ The tool is distributed as a **Portable Folder**.
   **Stack Level** — Organize files in a nested `Stack / Device / File` hierarchy:
 
   MyData/
-  ├── SC20251208#4a/              <-- Stack ID (folder name used as-is)
-  │   ├── F11/                    <-- Device (row=F, col=11)
+  ├── SC20251208#4a/              ← Stack ID (folder name used as-is)
+  │   ├── F11/                    ← Device (row=F, col=11)
   │   │   ├── 01 electroforming.xlsx
   │   │   ├── 02 endurance set.xlsx
   │   │   └── 03 endurance reset.xlsx
@@ -56,10 +56,10 @@ The tool is distributed as a **Portable Folder**.
 
   ### Internal Excel Structure
 
-  - Each cycle must be on its own sheet named `Run1`, `Run2`, `Run3`, etc. The cycle number is derived from the
-  sheet name.
-  - Any sheet that does not start with `Run` is imported as a metadata table.
-  - Required columns for full analysis: `AV` (Voltage), `AI` (Current), `NORM_COND` (Conductance).
+  - Each cycle must be on its own sheet named **Run1**, **Run2**, **Run3**, etc. The cycle number is derived from
+  the sheet name.
+  - Any sheet that does **not** start with `Run` is imported as a metadata table.
+  - Required columns for full analysis: **AV** (Voltage), **AI** (Current), **NORM_COND** (Conductance).
   - Column names are automatically cleaned: `#` characters are removed and spaces are replaced with underscores.
   - `NORM_COND` values containing `#REF` errors or comma decimals are automatically corrected.
 
@@ -67,6 +67,7 @@ The tool is distributed as a **Portable Folder**.
 
   - Temporary Excel lock files (`~$*.xlsx`) are automatically ignored.
   - Files are processed in parallel using all available CPU cores.
+
 ---
 
 ## 3. How to Use the App
@@ -78,7 +79,7 @@ If you choose to import new data instead, the existing data will be overwritten.
 
 ### Importing Data
 You can trigger an import via the **File Menu** or using Keyboard Shortcuts:
-*   **Device Level (`Ctrl + O`):** Used for analyzing single devices with in depth metrics.
+*   **Device Level (`Ctrl + O`):** Used for analysing single devices with in depth metrics.
 *   **Stack Level (`Ctrl + Shift + O`):** Used for comparing multiple devices across a stack.
 
 ### The Import Process
