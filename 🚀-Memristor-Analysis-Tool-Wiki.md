@@ -107,19 +107,17 @@ The tool uses a **Nested Tab System** that automatically switches between **Devi
 
 ---
 
-### 💡 Tips for Interaction
+## 5. Tips for Interaction
 
 *   **Sub-Tabs:** Click the inner tab bar to switch parameters (e.g., move from $V_{set}$ to $R_{LRS}$) within the same analysis view.
 *   **Legend Toggling:** Click a filename in the legend to hide/show **all** of its cycles at once.
-*   **Auto-Scaling:** maximize the window to resize plots; they stretch to fill 100% of the screen.
 *   **Scaling Logic:** 
     *   **Log:** Current ($I$) and Resistance ($R$) use clean, major-magnitude grids.
     *   **Linear:** Voltages ($V$) and Conductance use standard linear axes.
-*   **Data Safety:** Each new import wipes the specific mode's temporary folder to ensure you only see the most recent data.
 
 ---
 
-## 5. Troubleshooting
+## 6. Troubleshooting
 
 ### "No Data Found" / "Catalog Error"
 If you see an error stating a table does not exist:
