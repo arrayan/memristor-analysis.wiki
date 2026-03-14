@@ -17,19 +17,56 @@ The tool is distributed as a **Portable Folder**.
 
 ## 2. Data Preparation (Crucial)
 
-To ensure the tool correctly groups your data, your Excel files **must** follow a specific naming convention and internal structure.
+ To ensure the tool correctly processes your data, your Excel files must follow a specific structure depending on
+  the analysis mode.
 
-### Filename Convention
-The tool uses an underscore (`_`) splitting logic to identify the device ID.
-*   **Format:** `Date_DeviceID_Iteration_Type.xlsx`
-*   **Example:** `20231024_A10_03_endurance_set.xlsx`
-    *   The tool will identify `A10` as the **Device Name**.
-    *   In **Stack Level** analysis, all files containing `A10` will be aggregated together.
+  ### Directory Structure
 
-### Internal Excel Structure
-*   The data must be located in a sheet named **`cycles`**.
-*   Required columns for full analysis: `cycle_number`, `AV` (Voltage), `AI` (Current), `NORM_COND` (Conductance).
+  **Device Level** — Place all `.xlsx` files in a single flat folder:
 
+  MyData/
+  ├── 01 electroforming.xlsx
+  ├── 02 endurance set.xlsx
+  └── 03 endurance reset.xlsx
+
+  **Stack Level** — Organize files in a nested `Stack / Device / File` hierarchy:
+
+  MyData/
+  ├── SC20251208#4a/              <-- Stack ID (folder name used as-is)
+  │   ├── F11/                    <-- Device (row=F, col=11)
+  │   │   ├── 01 electroforming.xlsx
+  │   │   ├── 02 endurance set.xlsx
+  │   │   └── 03 endurance reset.xlsx
+  │   └── G05/
+  │       └── ...
+  └── h25096_b1/
+      └── ...
+
+  - **Device folder names** must be letters followed by digits (e.g. `F11`, `G05`).
+  - The tool derives the **Device ID** as `StackID_DeviceFolder` (e.g. `SC20251208#4a_F11`).
+
+  ### Filename Convention
+
+  Files must follow the pattern: `<2-digit number> <measurement type>.xlsx`
+
+  Examples: `01 electroforming.xlsx`, `02 endurance set.xlsx`, `03 reset.xlsx`
+
+  Recognized measurement types: `leakage`, `electroforming`, `reset`, `set`, `endurance reset`, `endurance set`,
+  `endurance ratio`.
+
+  ### Internal Excel Structure
+
+  - Each cycle must be on its own sheet named `Run1`, `Run2`, `Run3`, etc. The cycle number is derived from the
+  sheet name.
+  - Any sheet that does not start with `Run` is imported as a metadata table.
+  - Required columns for full analysis: `AV` (Voltage), `AI` (Current), `NORM_COND` (Conductance).
+  - Column names are automatically cleaned: `#` characters are removed and spaces are replaced with underscores.
+  - `NORM_COND` values containing `#REF` errors or comma decimals are automatically corrected.
+
+  ### Good to Know
+
+  - Temporary Excel lock files (`~$*.xlsx`) are automatically ignored.
+  - Files are processed in parallel using all available CPU cores.
 ---
 
 ## 3. How to Use the App
